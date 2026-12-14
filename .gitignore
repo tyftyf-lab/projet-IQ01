@@ -1,0 +1,17 @@
+# Environnement virtuel Python (se recrée avec : pip install -r requirements.txt)
+.venv/
+venv/
+
+# Fichiers compilés par Python
+__pycache__/
+*.pyc
+
+# Figures générées par la simulation (se recréent avec : python main.py)
+figures/
+
+# Fichiers système macOS
+.DS_Store
+
+# Réglages d'éditeurs
+.vscode/
+.idea/

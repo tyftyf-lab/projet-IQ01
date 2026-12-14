@@ -8,9 +8,9 @@ from qkd.outils import qber
 
 
 def sans_espion(n=4000):
-    # ---- Experience : BB84 sans espion ----
+    # Experience : BB84 sans espion
     print("--- 1) BB84 sans espion ---")
-    # Exemple a 8 qubits, pour voir les etapes du protocole
+    # Exemple avec 8 qubits, pour voir les etapes du protocole
     ba, Ba, Bb, bb = bb84(8)
     print("exemple sur 8 qubits")
     print("bits Alice :", ba)

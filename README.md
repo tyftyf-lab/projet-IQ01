@@ -7,7 +7,7 @@ Simulation de deux protocoles de distribution quantique de clés (QKD) avec Qisk
 
 Une espionne, Eve, peut intercepter une proportion `p_eve` des qubits (attaque « intercepter-renvoyer »), et un bruit de paramètre `lam` peut être ajouté sur la fibre.
 
-Projet réalisé par Anne-Rose Tourre et Tyfenn Forner (UTC, IQ01, automne 2026).
+Projet réalisé par Anne-Rose Tourre et Tyfenn Forner.
 
 ## Installation
 
@@ -44,24 +44,24 @@ simulation_qkd/
 │   ├── bb84.py              protocole BB84 et tri des bases
 │   ├── e91.py               protocole E91, corrélations, test de Bell (S), clé
 │   └── chiffrement.py       conversion texte/bits et masque jetable (XOR)
-└── experiences/             une fonction par expérience du rapport
-    ├── exp_bb84.py          sans espion, avec Eve, QBER selon p_eve, détection, bruit
-    ├── exp_e91.py           sans espion, avec Eve (|S| et QBER)
-    └── exp_chiffrement.py   chiffrement d'un message avec la clé de BB84
+├── experiences/             une fonction par expérience du rapport
+│   ├── exp_bb84.py          sans espion, avec Eve, QBER selon p_eve, détection, bruit
+│   ├── exp_e91.py           sans espion, avec Eve (|S| et QBER)
+│   └── exp_chiffrement.py   chiffrement d'un message avec la clé de BB84
+└── figures/                 les figures apparaissent ici après avoir run les expériences
 ```
 
 ## Expériences et figures
 
-| # | Expérience | Figure produite |
-|---|---|---|
-| 1 | BB84 sans espion : clés identiques, QBER nul | — |
-| 2 | BB84, Eve intercepte tous les qubits : QBER ≈ 25 % | — |
-| 3 | BB84 : QBER en fonction de `p_eve` | `bb84_qber_vs_eve.png` |
-| 4 | BB84 : probabilité de détecter Eve selon le nombre de bits comparés | `bb84_detection.png` |
-| 5 | BB84 : QBER en fonction du bruit, sans espion | `bb84_bruit.png` |
-| 6 | E91 sans espion : clé et valeur de S | — |
-| 7 | E91 : \|S\| et QBER en fonction de `p_eve` | `e91_chsh.png` |
-| 8 | Chiffrement d'un message, avec et sans Eve | — |
+#: Expérience, Figure produite
+1: BB84 sans espion : clés identiques, QBER nul | — |
+2: BB84, Eve intercepte tous les qubits : QBER ≈ 25 % | — |
+3: BB84 : QBER en fonction de `p_eve` | `bb84_qber_vs_eve.png` |
+4: BB84 : probabilité de détecter Eve selon le nombre de bits comparés | `bb84_detection.png` |
+5: BB84 : QBER en fonction du bruit, sans espion | `bb84_bruit.png` |
+6: E91 sans espion : clé et valeur de S | — |
+7: E91 : \|S\| et QBER en fonction de `p_eve` | `e91_chsh.png` |
+8: Chiffrement d'un message, avec et sans Eve | — |
 
 ## Reproductibilité
 
