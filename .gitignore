@@ -6,7 +6,7 @@ venv/
 __pycache__/
 *.pyc
 
-# Figures générées par la simulation (se recréent avec : python main.py)
+# Figures générées par la simulation
 figures/
 
 # Fichiers système macOS

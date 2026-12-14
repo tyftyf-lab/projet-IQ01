@@ -22,11 +22,11 @@ pip install -r requirements.txt
 Depuis le dossier du projet :
 
 ```bash
-python main.py              # lance toutes les expériences
-python main.py bb84         # seulement les expériences de BB84
-python main.py e91          # seulement celles de E91
-python main.py chiffrement  # seulement le chiffrement du message
-python main.py --no-show    # n'ouvre pas les fenêtres des figures
+python main.py # lance toutes les expériences
+python main.py bb84 # seulement les expériences de BB84
+python main.py e91 # seulement celles de E91
+python main.py chiffrement # seulement le chiffrement du message
+python main.py --no-show # n'ouvre pas les fenêtres des figures
 ```
 
 Les résultats s'affichent dans le terminal et les figures sont enregistrées dans le dossier `figures/`.
@@ -53,15 +53,23 @@ simulation_qkd/
 
 ## Expériences et figures
 
-#: Expérience, Figure produite
-1: BB84 sans espion : clés identiques, QBER nul | — |
-2: BB84, Eve intercepte tous les qubits : QBER ≈ 25 % | — |
-3: BB84 : QBER en fonction de `p_eve` | `bb84_qber_vs_eve.png` |
-4: BB84 : probabilité de détecter Eve selon le nombre de bits comparés | `bb84_detection.png` |
-5: BB84 : QBER en fonction du bruit, sans espion | `bb84_bruit.png` |
-6: E91 sans espion : clé et valeur de S | — |
-7: E91 : \|S\| et QBER en fonction de `p_eve` | `e91_chsh.png` |
-8: Chiffrement d'un message, avec et sans Eve | — |
+#: Expérience | Figure produite
+
+1: BB84 sans espion : clés identiques, QBER nul | — 
+
+2: BB84, Eve intercepte tous les qubits : QBER ≈ 25 % | — 
+
+3: BB84 : QBER en fonction de `p_eve` | `bb84_qber_vs_eve.png` 
+
+4: BB84 : probabilité de détecter Eve selon le nombre de bits comparés | `bb84_detection.png` 
+
+5: BB84 : QBER en fonction du bruit, sans espion | `bb84_bruit.png` 
+
+6: E91 sans espion : clé et valeur de S | — 
+
+7: E91 : \|S\| et QBER en fonction de `p_eve` | `e91_chsh.png` 
+
+8: Chiffrement d'un message, avec et sans Eve | — 
 
 ## Reproductibilité
 

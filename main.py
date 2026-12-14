@@ -1,8 +1,8 @@
-#   python main.py              -> toutes les experiences
-#   python main.py bb84         -> seulement celles de BB84
-#   python main.py e91          -> seulement celles de E91
-#   python main.py chiffrement  -> seulement le chiffrement du message
-#   python main.py --no-show    -> n'ouvre pas les fenetres des figures
+# python main.py -> toutes les experiences
+# python main.py bb84 -> seulement celles de BB84
+# python main.py e91 -> seulement celles de E91
+# python main.py chiffrement -> seulement le chiffrement du message
+# python main.py --no-show -> n'ouvre pas les fenetres des figures
 
 import os
 import sys
@@ -10,8 +10,6 @@ import sys
 import numpy as np
 import matplotlib
 
-# Avec --no-show, on utilise un moteur de dessin qui n'ouvre aucune fenetre
-# (utile sur un serveur ou pour juste regenerer les images).
 if "--no-show" in sys.argv:
     matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -25,11 +23,6 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     choix = args[0] if args else "tout"
 
-    # On fixe la graine du generateur aleatoire de numpy : si on relance le
-    # programme, on obtient exactement les memes tirages et donc les memes resultats.
-    # (Les graines envoyees a Aer viennent aussi de numpy, donc tout est
-    # reproductible.) Attention : les resultats exacts dependent aussi de l'ordre
-    # dans lequel les experiences sont lancees.
     np.random.seed(42)
     os.makedirs(DOSSIER_FIGURES, exist_ok=True)
 
@@ -53,7 +46,7 @@ def main():
 
     print(f"\nFigures enregistrees dans le dossier '{DOSSIER_FIGURES}/'.")
     if "--no-show" not in sys.argv:
-        plt.show()    # affiche les figures a l'ecran (elles sont deja enregistrees en .png)
+        plt.show()
 
 
 if __name__ == "__main__":

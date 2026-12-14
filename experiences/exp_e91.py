@@ -8,11 +8,11 @@ from qkd.outils import qber
 
 
 def sans_espion(n=18000):
-    # ---- Experience : E91 sans espion ----
-    print("\n--- 6) E91 sans espion ---")
-    d = e91(n)                       # d = (angles A, angles B, resultats A, resultats B)
+    # Experience : E91 sans espion
+    print("\n6) E91 sans espion")
+    d = e91(n) # d = (angles A, angles B, resultats A, resultats B)
     ca, cb = cle_e91(*d)
-    # Theorie : la cle vient de 2 combinaisons sur 9 (45/45 et 90/90) -> 2n/9 bits
+    # En theorie, la cle vient de 2 combinaisons sur 9 (45/45 et 90/90) -> 2n/9 bits
     print(f"cle de {len(ca)} bits (environ 2n/9 = {2 * n // 9}), QBER = {qber(ca, cb):.3f}")
     # S est negatif pour le singulet : seule sa valeur absolue compte
     print(f"S = {chsh(*d):.3f}  (|S| > 2 -> pas de variable cachee ; "
@@ -20,10 +20,10 @@ def sans_espion(n=18000):
 
 
 def avec_eve(dossier_figures, n=12000):
-    # ---- Experience : E91 avec espion ----
-    print("\n--- 7) E91 avec Eve ---")
+    # Experience : E91 avec espion
+    print("\n7) E91 avec Eve")
     ps = np.linspace(0, 1, 11)
-    S_list, q_list = [], []          # valeurs de |S| et de QBER pour chaque p_eve
+    S_list, q_list = [], [] # valeurs de |S| et de QBER pour chaque p_eve
     for p in ps:
         d = e91(n, p_eve=p)
         ca, cb = cle_e91(*d)
@@ -31,7 +31,6 @@ def avec_eve(dossier_figures, n=12000):
         q_list.append(qber(ca, cb))
         print(f"p_eve = {p:.1f}  |S| = {S_list[-1]:.3f}  QBER = {q_list[-1]:.3f}")
 
-    # Deux graphiques cote a cote : |S| a gauche, QBER a droite
     plt.figure(figsize=(10, 4))
     plt.subplot(1, 2, 1)
     plt.plot(ps, S_list, "o-")
