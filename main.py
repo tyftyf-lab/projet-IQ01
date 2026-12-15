@@ -36,6 +36,7 @@ def main():
     if choix in ("tout", "e91"):
         exp_e91.sans_espion()
         exp_e91.avec_eve(DOSSIER_FIGURES)
+        exp_e91.avec_source_truquee(DOSSIER_FIGURES)
 
     if choix in ("tout", "chiffrement"):
         exp_chiffrement.chiffrement_message()

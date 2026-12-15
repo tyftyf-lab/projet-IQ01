@@ -99,3 +99,20 @@ def cle_e91(ang_a, ang_b, res_a, res_b):
     m = ((ang_a == 45) & (ang_b == 45)) | ((ang_a == 90) & (ang_b == 90))
     # Etat singulet : leurs resultats sont OPPOSES. Bob inverse donc son bit (1 - res_b) pour obtenir la meme cle qu'Alice.
     return res_a[m], 1 - res_b[m]
+
+
+def source_truquee(n):
+    # Eve controle la SOURCE. Pour chaque paire, elle choisit un bit secret x et
+    # donne a l'appareil d'Alice et a celui de Bob des reponses decidees d'avance :
+    #  - Alice repond x, quel que soit l'angle
+    #  - Bob repond le contraire de x pour 45 et 90 (les angles de la cle),
+    #    et x pour 135
+    # Les reponses ne dependent pas de l'angle choisi apres : ce n'est pas de
+    # l'intrication, c'est une "variable cachee" que seule Eve connait.
+    # On renvoie le meme format que e91() : (angles A, angles B, resultats A, resultats B)
+    ang_a = np.random.choice(ANGLES_A, n)
+    ang_b = np.random.choice(ANGLES_B, n)
+    x = np.random.randint(0, 2, n)
+    res_a = x
+    res_b = np.where(ang_b == 135, x, 1 - x)
+    return ang_a, ang_b, res_a, res_b
