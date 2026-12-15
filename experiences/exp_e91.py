@@ -6,7 +6,6 @@ import matplotlib.pyplot as plt
 from qkd.e91 import e91, chsh, cle_e91
 from qkd.outils import qber
 
-# commentaire très utile ma gueule yeh
 def sans_espion(n=18000):
     # Experience : E91 sans espion
     print("\n6) E91 sans espion")
